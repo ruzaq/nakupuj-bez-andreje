@@ -36,17 +36,17 @@ const icons = {}
 
 function createManifest () {
   const manifest = {
-    manifest_version: 2,
+    manifest_version: 3,
     name: 'Nakupuj bez Andreje',
     description: pkg.description,
     version: pkg.version,
-    browser_action: {
+    action: {
       default_icon: mainIcon,
       default_popup: 'popup.html'
     },
     icons,
-    permissions: [
-      'storage',
+    permissions: ['storage'],
+    host_permissions: [
       '*://*.itesco.cz/*',
       '*://itesco.cz/*',
       '*://*.kosik.cz/*',
@@ -67,7 +67,17 @@ function createManifest () {
         run_at: 'document_end'
       }
     ],
-    web_accessible_resources: [mainIcon]
+    web_accessible_resources: [
+      {
+        resources: [mainIcon],
+        matches: [
+          'https://www.kosik.cz/*',
+          'https://www.rohlik.cz/*',
+          'https://nakup.itesco.cz/*',
+          'https://sortiment.makro.cz/*'
+        ]
+      }
+    ]
   }
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2))
   fs.copyFileSync(mainIconSrc, mainIconPath)
